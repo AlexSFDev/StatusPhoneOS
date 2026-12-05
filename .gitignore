@@ -17,7 +17,6 @@ pnpm-debug.log*
 # Editor settings
 .vscode/
 .idea/
-version.txt
 
 # Operating system files
 .DS_Store
