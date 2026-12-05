@@ -302,6 +302,46 @@ button {
   background: linear-gradient(145deg, #8e3039, #5e2028);
 }
 
+.calculator-symbol {
+  background: linear-gradient(145deg, #62666e, #3b3e45);
+  border-color: #747780;
+}
+
+.calendar-symbol {
+  background: linear-gradient(145deg, #f46b6b, #c93645);
+  border-color: #f17d83;
+}
+
+.notes-symbol {
+  background: linear-gradient(145deg, #f4d875, #cba94c);
+  border-color: #e8ca70;
+}
+
+.music-symbol {
+  background: linear-gradient(145deg, #bd83ef, #7848c7);
+  border-color: #c39aef;
+}
+
+.gallery-symbol {
+  background: linear-gradient(145deg, #65c8d5, #3289b9);
+  border-color: #7bd4df;
+}
+
+.files-symbol {
+  background: linear-gradient(145deg, #f6d66c, #d6a83c);
+  border-color: #f2d17a;
+}
+
+.phone-symbol {
+  background: linear-gradient(145deg, #65bd8b, #287b50);
+  border-color: #79d3a0;
+}
+
+.camera-symbol {
+  background: linear-gradient(145deg, #777d89, #454a55);
+  border-color: #9299a5;
+}
+
 .app-screen {
   background: #171719;
 }
@@ -729,4 +769,13 @@ body:not(.phone-3d-on) .phone .phone-layer {
   display: none !important;
   box-shadow: none !important;
   filter: none !important;
+}
+
+#appContent {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#appContent::-webkit-scrollbar {
+  display: none;
 }

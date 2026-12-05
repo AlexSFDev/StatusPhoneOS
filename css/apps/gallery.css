@@ -1,0 +1,37 @@
+.gallery-app {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gallery-import {
+  display: block;
+  padding: 13px;
+  border: 1px solid #45454b;
+  border-radius: 14px;
+  background: #29292d;
+  text-align: center;
+  font-size: 12px;
+}
+
+.gallery-import input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  color: #aaaab2;
+  font-size: 10px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: #29292d;
+  object-fit: cover;
+}

@@ -1,0 +1,72 @@
+.files-app {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.files-import {
+  display: block;
+  padding: 13px;
+  border: 1px solid #45454b;
+  border-radius: 14px;
+  background: #29292d;
+  text-align: center;
+  font-size: 12px;
+}
+
+.files-import input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  color: #aaaab2;
+  font-size: 10px;
+}
+
+.files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.files-list > p {
+  color: #85858c;
+  font-size: 12px;
+}
+
+.files-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #343438;
+  border-radius: 14px;
+  background: #242427;
+}
+
+.files-file-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #34343a;
+  color: #d83b45;
+  font-size: 19px;
+}
+
+.files-file-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.files-file-info strong {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.files-file-info small {
+  color: #85858c;
+  font-size: 10px;
+}

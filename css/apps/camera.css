@@ -1,0 +1,73 @@
+.camera-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camera-app .camera-preview {
+  position: relative;
+  min-height: 230px;
+  border: 1px solid #39393e;
+  border-radius: 20px;
+  background: #08080a;
+}
+
+.camera-app .camera-preview video {
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.camera-app .prototype-button {
+  margin-top: 0;
+}
+
+.camera-module-feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.phone-3d-on.camera-module-active
+  .phone-camera
+  .camera-optic
+  .camera-module-feed {
+  opacity: 0.95;
+}
+
+body.phone-3d-on.camera-module-active .phone-camera {
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateZ(-3px) !important;
+}
+
+body.phone-3d-on.camera-module-active .phone-camera .camera-flash {
+  background: #f5e6a8 !important;
+  opacity: 1 !important;
+  box-shadow:
+    0 0 3px rgba(255, 239, 180, 0.75),
+    0 0 8px rgba(255, 220, 120, 0.35) !important;
+  animation: none !important;
+}
+
+body.phone-3d-on.camera-module-active .phone-camera,
+body.phone-3d-on.camera-module-active .camera-lens,
+body.phone-3d-on.camera-module-active .camera-optic,
+body.phone-3d-on.camera-module-active .camera-flash,
+body.phone-3d-on.camera-module-active .camera-sensor {
+  display: block !important;
+  visibility: visible !important;
+}
+
+body.phone-3d-on.camera-module-active .phone-camera {
+  opacity: 1 !important;
+  transform: translateZ(-3px);
+}
