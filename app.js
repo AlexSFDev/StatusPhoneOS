@@ -8,6 +8,42 @@ const PhoneScreen = document.getElementById("phoneScreen");
 
 let CurrentApp = null;
 
+async function LoadVersion() {
+  try {
+    const Response = await fetch("./version.txt", {
+      cache: "no-store",
+    });
+
+    if (!Response.ok) {
+      throw new Error("Could not load version.txt");
+    }
+
+    const Version = (await Response.text()).trim();
+
+    if (!Version) {
+      throw new Error("Version file is empty");
+    }
+
+    StatusOSVersion = Version;
+
+    document.querySelectorAll("[data-version]").forEach((Element) => {
+      Element.textContent = StatusOSVersion;
+    });
+
+    document.title = `StatusOS v${StatusOSVersion}`;
+
+    if (CurrentApp) {
+      OpenApp(CurrentApp);
+    }
+  } catch (Error) {
+    document.querySelectorAll("[data-version]").forEach((Element) => {
+      Element.textContent = StatusOSVersion;
+    });
+
+    document.title = `StatusOS v${StatusOSVersion}`;
+  }
+}
+
 function UpdateClock() {
   const Now = new Date();
   const Time = Now.toLocaleTimeString([], {
@@ -69,7 +105,7 @@ function OpenApp(AppName) {
         <div class="settings-row">
           <div>
             <div class="settings-label">StatusOS Version</div>
-            <div class="settings-description">0.3</div>
+            <div class="settings-description">${StatusOSVersion}</div>
           </div>
         </div>
       </div>
@@ -87,7 +123,7 @@ function OpenApp(AppName) {
     AppContent.innerHTML = `
       <div class="about-card">
         <h3>StatusOS</h3>
-        <p>Version 0.3</p>
+        <p>Version ${StatusOSVersion}</p>
         <p>A personal operating system project.</p>
         <p>Built from the ground up.</p>
       </div>
@@ -192,5 +228,6 @@ PhoneScreen.addEventListener("touchend", (Event) => {
   }
 });
 
+LoadVersion();
 UpdateClock();
 setInterval(UpdateClock, 1000);
