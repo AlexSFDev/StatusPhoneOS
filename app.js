@@ -1,39 +1,28 @@
-const Clock = document.getElementById("clock");
-const LockClock = document.getElementById("lockClock");
-const DateLabel = document.getElementById("date");
-
 const LockScreen = document.getElementById("lockScreen");
 const HomeScreen = document.getElementById("homeScreen");
 const AppScreen = document.getElementById("appScreen");
-
-const UnlockButton = document.getElementById("unlockButton");
-const HomeButton = document.getElementById("homeButton");
-const BackButton = document.getElementById("backButton");
-
 const AppTitle = document.getElementById("appTitle");
-const AppSubtitle = document.getElementById("appSubtitle");
 const AppContent = document.getElementById("appContent");
+const QuickSettings = document.getElementById("quickSettings");
+const PhoneScreen = document.getElementById("phoneScreen");
 
-let CurrentScreen = "lock";
+let CurrentApp = null;
 
 function UpdateClock() {
   const Now = new Date();
-
   const Time = Now.toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
   });
-
   const DateText = Now.toLocaleDateString([], {
     weekday: "long",
-    day: "numeric",
     month: "long",
+    day: "numeric",
   });
 
-  Clock.textContent = Time;
-  LockClock.textContent = Time;
-  DateLabel.textContent = DateText;
+  document.getElementById("clock").textContent = Time;
+  document.getElementById("lockClock").textContent = Time;
+  document.getElementById("lockDate").textContent = DateText;
 }
 
 function ShowScreen(Screen) {
@@ -41,122 +30,167 @@ function ShowScreen(Screen) {
   HomeScreen.classList.add("hidden");
   AppScreen.classList.add("hidden");
 
-  if (Screen === "lock") {
-    LockScreen.classList.remove("hidden");
-  }
-
-  if (Screen === "home") {
-    HomeScreen.classList.remove("hidden");
-  }
-
-  if (Screen === "app") {
-    AppScreen.classList.remove("hidden");
-  }
-
-  CurrentScreen = Screen;
-}
-
-function UnlockPhone() {
-  ShowScreen("home");
+  Screen.classList.remove("hidden");
 }
 
 function OpenApp(AppName) {
-  ShowScreen("app");
+  CurrentApp = AppName;
+  ShowScreen(AppScreen);
 
   if (AppName === "settings") {
     AppTitle.textContent = "Settings";
-    AppSubtitle.textContent = "Make StatusOS yours";
-
     AppContent.innerHTML = `
-            <div class="settings-section">
-                <h3>Connectivity</h3>
+      <div class="settings-section">
+        <h3>Connectivity</h3>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Wi-Fi</div>
+            <div class="settings-description">Wireless connection</div>
+          </div>
+          <button class="toggle active" data-setting="wifi"></button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Bluetooth</div>
+            <div class="settings-description">Connect nearby devices</div>
+          </div>
+          <button class="toggle active" data-setting="bluetooth"></button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Airplane Mode</div>
+            <div class="settings-description">Disable wireless features</div>
+          </div>
+          <button class="toggle" data-setting="airplane"></button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3>System</h3>
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">StatusOS Version</div>
+            <div class="settings-description">0.3</div>
+          </div>
+        </div>
+      </div>
+    `;
 
-                <div class="settings-row">
-                    <span class="settings-label">Wi-Fi</span>
-                    <button class="toggle active"></button>
-                </div>
-
-                <div class="settings-row">
-                    <span class="settings-label">Bluetooth</span>
-                    <button class="toggle"></button>
-                </div>
-            </div>
-
-            <div class="settings-section">
-                <h3>Appearance</h3>
-
-                <div class="settings-row">
-                    <div>
-                        <div class="settings-label">Dark mode</div>
-                        <div class="settings-description">
-                            A comfortable dark interface
-                        </div>
-                    </div>
-
-                    <button class="toggle active"></button>
-                </div>
-            </div>
-
-            <div class="settings-section">
-                <h3>Device</h3>
-
-                <div class="settings-row">
-                    <span class="settings-label">Device name</span>
-                    <span>StatusPhone</span>
-                </div>
-
-                <div class="settings-row">
-                    <span class="settings-label">Version</span>
-                    <span>0.2</span>
-                </div>
-            </div>
-        `;
-
-    AppContent.querySelectorAll(".toggle").forEach((Toggle) => {
-      Toggle.addEventListener("click", () => {
-        Toggle.classList.toggle("active");
+    AppContent.querySelectorAll("[data-setting]").forEach((Button) => {
+      Button.addEventListener("click", () => {
+        Button.classList.toggle("active");
       });
     });
   }
 
   if (AppName === "about") {
     AppTitle.textContent = "About";
-    AppSubtitle.textContent = "Your device";
-
     AppContent.innerHTML = `
-            <div class="about-card">
-                <div class="about-logo">S</div>
-
-                <h2>StatusOS</h2>
-
-                <p>
-                    A clean, independent operating system
-                    concept designed from the ground up.
-                </p>
-
-                <p>
-                    Version 0.2<br>
-                    StatusPhone Digital Prototype
-                </p>
-            </div>
-        `;
+      <div class="about-card">
+        <h3>StatusOS</h3>
+        <p>Version 0.3</p>
+        <p>A personal operating system project.</p>
+        <p>Built from the ground up.</p>
+      </div>
+    `;
   }
 }
 
-function ReturnHome() {
-  ShowScreen("home");
+function OpenQuickSettings() {
+  QuickSettings.classList.add("open");
 }
 
-UnlockButton.addEventListener("click", UnlockPhone);
-HomeButton.addEventListener("click", ReturnHome);
-BackButton.addEventListener("click", ReturnHome);
+function CloseQuickSettings() {
+  QuickSettings.classList.remove("open");
+}
 
-document.querySelectorAll("[data-app]").forEach((AppButton) => {
-  AppButton.addEventListener("click", () => {
-    OpenApp(AppButton.dataset.app);
+document.getElementById("unlockButton").addEventListener("click", () => {
+  ShowScreen(HomeScreen);
+});
+
+document.querySelectorAll("[data-app]").forEach((Button) => {
+  Button.addEventListener("click", () => {
+    OpenApp(Button.dataset.app);
   });
 });
 
-UpdateClock();
+document.getElementById("backButton").addEventListener("click", () => {
+  ShowScreen(HomeScreen);
+  CurrentApp = null;
+});
 
+document.getElementById("homeButton").addEventListener("click", () => {
+  CloseQuickSettings();
+
+  if (!LockScreen.classList.contains("hidden")) {
+    return;
+  }
+
+  ShowScreen(HomeScreen);
+  CurrentApp = null;
+});
+
+document
+  .getElementById("statusBar")
+  .addEventListener("click", OpenQuickSettings);
+
+document
+  .getElementById("closeQuickSettings")
+  .addEventListener("click", CloseQuickSettings);
+
+document.getElementById("quickSettingsButton").addEventListener("click", () => {
+  CloseQuickSettings();
+  OpenApp("settings");
+});
+
+document.querySelectorAll("[data-toggle]").forEach((Button) => {
+  Button.addEventListener("click", () => {
+    Button.classList.toggle("active");
+
+    const Setting = Button.dataset.toggle;
+    const SettingsToggle = document.querySelector(
+      `[data-setting="${Setting}"]`,
+    );
+
+    if (SettingsToggle) {
+      SettingsToggle.classList.toggle(
+        "active",
+        Button.classList.contains("active"),
+      );
+    }
+
+    if (Setting === "airplane" && Button.classList.contains("active")) {
+      document.querySelector('[data-toggle="wifi"]').classList.remove("active");
+      document
+        .querySelector('[data-toggle="bluetooth"]')
+        .classList.remove("active");
+    }
+  });
+});
+
+document
+  .getElementById("brightnessSlider")
+  .addEventListener("input", (Event) => {
+    PhoneScreen.style.filter = `brightness(${Event.target.value}%)`;
+  });
+
+let TouchStartY = 0;
+
+PhoneScreen.addEventListener("touchstart", (Event) => {
+  TouchStartY = Event.touches[0].clientY;
+});
+
+PhoneScreen.addEventListener("touchend", (Event) => {
+  const TouchEndY = Event.changedTouches[0].clientY;
+  const Difference = TouchEndY - TouchStartY;
+
+  if (TouchStartY < 55 && Difference > 70) {
+    OpenQuickSettings();
+  }
+
+  if (Difference < -70) {
+    CloseQuickSettings();
+  }
+});
+
+UpdateClock();
 setInterval(UpdateClock, 1000);
