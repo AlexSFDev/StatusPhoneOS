@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StatusOS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="phone">
+      <div class="screen">
+        <header class="status-bar">
+          <span id="clock">00:00</span>
+
+          <div class="status-icons">
+            <span>Wi-Fi</span>
+            <span>100%</span>
+          </div>
+        </header>
+
+        <section class="lock-screen" id="lockScreen">
+          <p id="date">Loading date...</p>
+
+          <h1 id="lockClock">00:00</h1>
+
+          <p class="subtitle">Your phone. Your world.</p>
+
+          <button id="unlockButton">Unlock</button>
+        </section>
+
+        <section class="home-screen hidden" id="homeScreen">
+          <h1>Good morning.</h1>
+
+          <p>Your day, at a glance.</p>
+
+          <div class="app-grid">
+            <button class="app-icon" data-app="settings">
+              <span>⚙</span>
+              <small>Settings</small>
+            </button>
+
+            <button class="app-icon" data-app="about">
+              <span>✦</span>
+              <small>About</small>
+            </button>
+          </div>
+        </section>
+
+        <div class="navigation-bar">
+          <button id="homeButton"></button>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
