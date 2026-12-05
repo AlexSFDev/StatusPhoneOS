@@ -36,6 +36,7 @@ button {
   overflow: hidden;
   border-radius: 33px;
   background: #171719;
+  transition: background 0.3s;
 }
 
 .status-bar {
@@ -88,10 +89,20 @@ button {
   align-items: center;
   justify-content: center;
   background: linear-gradient(160deg, #252527, #111113 70%);
+  background-size: cover;
+  background-position: center;
+  transition: background 0.3s;
+}
+
+.lock-screen:not(.hidden) ~ .home-indicator {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .lock-content {
+  width: 100%;
   text-align: center;
+  transform: translateY(-35px);
 }
 
 .lock-time {
@@ -102,39 +113,118 @@ button {
 
 .lock-date {
   margin-top: 8px;
-  color: #a5a5aa;
+  color: #c0c0c6;
   font-size: 14px;
 }
 
-#unlockButton {
-  display: inline-flex;
-  align-items: center;
+.lock-weather {
+  display: flex;
   justify-content: center;
-  gap: 8px;
-  margin-top: 70px;
-  padding: 13px 30px 13px 36px;
-  border: 0;
-  border-radius: 25px;
-  background: #d83b45;
-  font-weight: 600;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: #e3e3e8;
+  font-size: 13px;
+}
+
+.weather-icon {
+  font-size: 22px;
+}
+
+.weather-refresh {
+  margin-top: 9px;
+  padding: 5px 10px;
+  border: 1px solid #ffffff22;
+  border-radius: 20px;
+  background: #ffffff0b;
+  color: #bdbdc5;
+  font-size: 10px;
+}
+
+.lock-shortcuts {
+  position: absolute;
+  bottom: 43px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lock-shortcut,
+.fingerprint-button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  background: #ffffff12;
+  backdrop-filter: blur(12px);
   transition:
-    background 0.2s,
-    transform 0.2s;
+    transform 0.2s,
+    background 0.2s;
 }
 
-#unlockButton:hover {
-  background: #e44953;
-  transform: translateY(-1px);
+.lock-shortcut:hover,
+.fingerprint-button:hover {
+  transform: scale(1.06);
+  background: #ffffff20;
 }
 
-#unlockButton svg {
-  width: 17px;
-  height: 17px;
+.lock-shortcut svg,
+.fingerprint-button svg {
+  width: 23px;
+  height: 23px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.fingerprint-button {
+  width: 54px;
+  height: 54px;
+  color: #f0b6bb;
+  border-color: #d83b4555;
+}
+
+.fingerprint-button.unlocking {
+  animation: fingerprintPulse 0.65s ease;
+}
+
+@keyframes fingerprintPulse {
+  0% {
+    box-shadow: 0 0 0 0 #d83b4500;
+  }
+  50% {
+    box-shadow: 0 0 0 12px #d83b4535;
+  }
+  100% {
+    box-shadow: 0 0 0 18px #d83b4500;
+  }
+}
+
+.swipe-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #a5a5aa;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.hint-line {
+  width: 75px;
+  height: 3px;
+  border-radius: 5px;
+  background: #eeeeefaa;
 }
 
 .home-screen {
@@ -236,11 +326,6 @@ button {
   border: 0;
   border-radius: 12px;
   background: #29292d;
-  transition: background 0.2s;
-}
-
-#backButton:hover {
-  background: #38383e;
 }
 
 #backButton svg {
@@ -251,6 +336,12 @@ button {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.app-content {
+  max-height: calc(100% - 65px);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .settings-section {
@@ -269,6 +360,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 15px 0;
   border-bottom: 1px solid #303034;
 }
@@ -284,6 +376,7 @@ button {
 }
 
 .toggle {
+  flex: 0 0 auto;
   width: 42px;
   height: 24px;
   border: 0;
@@ -310,6 +403,34 @@ button {
   transform: translateX(18px);
 }
 
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wallpaper-option {
+  height: 78px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background-size: cover;
+  background-position: center;
+}
+
+.wallpaper-option.selected {
+  border-color: #d83b45;
+  box-shadow: 0 0 0 2px #d83b4528;
+}
+
+.wallpaper-option span {
+  display: block;
+  margin-top: 85px;
+  font-size: 10px;
+  color: #c5c5ca;
+  text-align: center;
+}
+
 .about-card {
   padding: 20px;
   border-radius: 20px;
@@ -325,6 +446,68 @@ button {
   color: #a5a5aa;
   font-size: 13px;
   line-height: 1.6;
+}
+
+.prototype-card {
+  padding: 18px;
+  border: 1px solid #343438;
+  border-radius: 18px;
+  background: #242427;
+}
+
+.prototype-card p {
+  color: #a5a5aa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.prototype-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: 13px;
+  background: #d83b45;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dial-display {
+  margin: 18px 0;
+  font-size: 30px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.dial-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.dial-key {
+  height: 48px;
+  border: 1px solid #38383d;
+  border-radius: 14px;
+  background: #29292d;
+}
+
+.camera-preview {
+  width: 100%;
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #09090b;
+  color: #888890;
+  font-size: 12px;
+}
+
+.camera-preview video {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
 }
 
 .home-indicator {
@@ -379,11 +562,6 @@ button {
   border: 0;
   border-radius: 10px;
   background: #38383d;
-  transition: background 0.2s;
-}
-
-#closeQuickSettings:hover {
-  background: #49494f;
 }
 
 #closeQuickSettings svg {
@@ -412,9 +590,6 @@ button {
   border-radius: 17px;
   background: #343438;
   font-size: 12px;
-  transition:
-    background 0.2s,
-    border-color 0.2s;
 }
 
 .quick-tile svg {
@@ -466,6 +641,37 @@ button {
   color: #77777e;
   font-size: 10px;
   text-align: center;
+}
+
+.wallpaper-default {
+  background-image: linear-gradient(145deg, #29292e, #101013 72%);
+}
+
+.wallpaper-red {
+  background-image: radial-gradient(
+    ellipse at 75% 20%,
+    #9a303b,
+    #29171c 48%,
+    #101013 80%
+  );
+}
+
+.wallpaper-blue {
+  background-image: radial-gradient(
+    ellipse at 20% 15%,
+    #315b87,
+    #182637 48%,
+    #101013 82%
+  );
+}
+
+.wallpaper-purple {
+  background-image: radial-gradient(
+    ellipse at 70% 20%,
+    #68428c,
+    #2a1d3b 48%,
+    #101013 82%
+  );
 }
 
 @media (max-width: 360px) {
