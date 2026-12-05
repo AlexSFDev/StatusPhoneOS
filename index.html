@@ -7,61 +7,90 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="phone">
-      <div class="screen">
-        <header class="status-bar">
-          <span id="clock">00:00</span>
+    <div class="phone">
+      <div class="screen" id="phoneScreen">
+        <div class="status-bar" id="statusBar">
+          <span id="clock">12:00</span>
+          <span id="statusIcons">● ●</span>
+        </div>
 
-          <div class="status-icons">
-            <span>Wi-Fi</span>
-            <span>100%</span>
+        <div class="quick-settings" id="quickSettings">
+          <div class="quick-header">
+            <span>Quick Settings</span>
+            <button id="closeQuickSettings">×</button>
           </div>
-        </header>
 
-        <section class="lock-screen" id="lockScreen">
-          <p id="date">Loading date...</p>
+          <div class="quick-grid">
+            <button class="quick-tile active" data-toggle="wifi">
+              <span>◉</span>
+              Wi-Fi
+            </button>
+            <button class="quick-tile active" data-toggle="bluetooth">
+              <span>ᛒ</span>
+              Bluetooth
+            </button>
+            <button class="quick-tile" data-toggle="airplane">
+              <span>✈</span>
+              Airplane
+            </button>
+            <button class="quick-tile" id="quickSettingsButton">
+              <span>⚙</span>
+              Settings
+            </button>
+          </div>
 
-          <h1 id="lockClock">00:00</h1>
+          <div class="brightness-control">
+            <label for="brightnessSlider">Brightness</label>
+            <input
+              type="range"
+              id="brightnessSlider"
+              min="30"
+              max="100"
+              value="100"
+            />
+          </div>
 
-          <p class="subtitle">Your phone. Your world.</p>
+          <div class="quick-footer">StatusOS · v0.3</div>
+        </div>
 
-          <button id="unlockButton">Unlock</button>
-        </section>
+        <div class="lock-screen" id="lockScreen">
+          <div class="lock-content">
+            <div class="lock-time" id="lockClock">12:00</div>
+            <div class="lock-date" id="lockDate">Saturday, December 5</div>
+            <button id="unlockButton">Unlock</button>
+          </div>
+        </div>
 
-        <section class="home-screen hidden" id="homeScreen">
-          <h1>Good morning.</h1>
-          <p>Your day, at a glance.</p>
+        <div class="home-screen hidden" id="homeScreen">
+          <div class="home-header">
+            <h1>StatusOS</h1>
+            <p>v0.3</p>
+          </div>
 
           <div class="app-grid">
             <button class="app-icon" data-app="settings">
-              <span>⚙</span>
-              <small>Settings</small>
+              <span class="app-symbol">⚙</span>
+              <span>Settings</span>
             </button>
 
             <button class="app-icon" data-app="about">
-              <span>✦</span>
-              <small>About</small>
+              <span class="app-symbol">ⓘ</span>
+              <span>About</span>
             </button>
           </div>
-        </section>
-
-        <section class="app-screen hidden" id="appScreen">
-          <header class="app-header">
-            <button id="backButton">‹</button>
-            <div>
-              <h2 id="appTitle">App</h2>
-              <p id="appSubtitle">StatusOS</p>
-            </div>
-          </header>
-
-          <div id="appContent"></div>
-        </section>
-
-        <div class="navigation-bar">
-          <button id="homeButton"></button>
         </div>
+
+        <div class="app-screen hidden" id="appScreen">
+          <div class="app-header">
+            <button id="backButton">‹</button>
+            <h2 id="appTitle">Settings</h2>
+          </div>
+          <div class="app-content" id="appContent"></div>
+        </div>
+
+        <button class="home-indicator" id="homeButton"></button>
       </div>
-    </main>
+    </div>
 
     <script src="app.js"></script>
   </body>
