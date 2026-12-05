@@ -18,12 +18,12 @@ of a custom phone operating system interface.
 
 ```text
 StatusOS/
-├── index.html
-├── style.css
-├── app.js
-├── README.md
+├── css/
+├── js/
+├── .gitignore
 ├── LICENSE
-└── .gitignore
+├── README.md
+├── index.html
 ```
 
 ## Running StatusOS
