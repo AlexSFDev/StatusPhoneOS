@@ -1,0 +1,462 @@
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body.phone-3d-on {
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #1d1d22 0%,
+    #121215 55%,
+    #0a0a0c 100%
+  );
+}
+
+.phone {
+  position: relative;
+  width: 340px;
+  height: 690px;
+  padding: 10px;
+  border: 2px solid #77777d;
+  border-radius: 48px;
+  background: linear-gradient(
+    110deg,
+    #77777d,
+    #28282c 8%,
+    #55555b 15%,
+    #202024 30%,
+    #414147 50%,
+    #19191c 88%,
+    #696970 96%,
+    #242428
+  );
+  box-shadow:
+    0 3px 0 #b0b0b5,
+    0 7px 0 #55555b,
+    0 11px 0 #303035,
+    0 16px 0 #171719,
+    0 30px 55px #000c,
+    0 75px 120px #0009,
+    inset 0 0 0 2px #ffffff20,
+    inset 0 0 0 5px #0005;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phone .screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #111114;
+  border-radius: 33px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #77777b,
+    0 0 0 4px #252529,
+    inset 0 0 0 1px #ffffff0a;
+}
+
+.phone-body,
+.phone .phone-back,
+.screen-glare,
+.back-glare,
+.phone-ground-shadow {
+  display: none;
+}
+
+body.phone-3d-on .phone {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  transition: none;
+  will-change: transform;
+}
+
+body.phone-3d-on .phone .screen {
+  transform: translateZ(18.5px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+body.phone-3d-on .phone-body {
+  display: block;
+  position: absolute;
+  inset: -2px;
+  transform-style: preserve-3d;
+}
+
+.phone-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 48px;
+  background:
+    linear-gradient(rgb(0 0 0 / var(--shade, 0)), rgb(0 0 0 / var(--shade, 0))),
+    conic-gradient(
+      from 0deg,
+      #9b9ba2 0%,
+      #45454b 9%,
+      #b4b4bb 18%,
+      #2b2b30 30%,
+      #5d5d64 42%,
+      #1f1f23 50%,
+      #5d5d64 58%,
+      #2b2b30 70%,
+      #b4b4bb 82%,
+      #45454b 91%,
+      #9b9ba2 100%
+    );
+}
+
+.phone-layer-front {
+  background: #070709;
+  box-shadow:
+    inset 0 0 0 3px #86868d,
+    inset 0 0 0 4px #17171a,
+    inset 0 0 22px #000;
+}
+
+.phone-button {
+  position: absolute;
+  width: 12px;
+  margin-left: -6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #4a4a50, #a2a2a9 50%, #3a3a40);
+  border: 1px solid #1a1a1d;
+  transform: rotateY(90deg);
+}
+
+.phone-button-left {
+  left: calc(50% - 171.5px);
+}
+
+.phone-button-right {
+  left: calc(50% + 171.5px);
+}
+
+body.phone-3d-on .phone .phone-back {
+  display: block;
+  position: absolute;
+  inset: -2px;
+  border-radius: 48px;
+  background:
+    radial-gradient(ellipse at 22% 8%, #ffffff18, transparent 34%),
+    linear-gradient(145deg, #3a3a40, #26262a 24%, #19191c 56%, #2c2c31);
+  box-shadow:
+    inset 0 0 0 3px #86868d,
+    inset 0 0 0 4px #17171a,
+    inset 0 2px 6px #ffffff18,
+    inset 0 -8px 20px #0009;
+  transform: rotateY(180deg) translateZ(18.5px);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.phone-back-logo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #d83b45;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-indent: 6px;
+  transform: translate3d(0, -50%, 1px);
+  backface-visibility: hidden;
+}
+
+.statusfire-mark {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 0 10px #d83b4566);
+}
+
+.phone-back-details {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #85858c;
+  font-size: 7px;
+  letter-spacing: 3px;
+  text-indent: 3px;
+  transform: translateZ(1px);
+  backface-visibility: hidden;
+}
+
+.phone-back-details span:first-child {
+  color: #a6a6ad;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.phone-camera {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 104px;
+  height: 124px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #34343a, #131316);
+  border: 1px solid #5a5a61;
+  box-shadow:
+    inset 0 1px 1px #ffffff2a,
+    0 6px 14px #000a;
+  transform: translateZ(6px);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.phone-camera::before,
+.phone-camera::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #25252a;
+  border: 1px solid #45454b;
+  backface-visibility: hidden;
+}
+
+.phone-camera::before {
+  transform: translateZ(-2px);
+}
+
+.phone-camera::after {
+  transform: translateZ(-4px);
+}
+
+.camera-lens {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #6a7da3 0 7%,
+    #1b2233 24%,
+    #07080c 62%,
+    #000 100%
+  );
+  border: 3px solid #3d3d44;
+  box-shadow:
+    0 0 0 2px #121215,
+    inset 0 0 8px #000,
+    0 2px 5px #000a;
+  transform: translateZ(3px);
+  backface-visibility: hidden;
+}
+
+.camera-lens-large {
+  top: 12px;
+  left: 12px;
+  width: 48px;
+  height: 48px;
+}
+
+.camera-lens-small {
+  top: 22px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+}
+
+.camera-lens-bottom {
+  bottom: 12px;
+  left: 12px;
+  width: 38px;
+  height: 38px;
+}
+
+.camera-flash {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d6, #c9b57a 70%);
+  border: 2px solid #3d3d44;
+  box-shadow: 0 0 6px #ffe9a855;
+  transform: translateZ(2px);
+  backface-visibility: hidden;
+}
+
+body.phone-3d-on .screen-glare,
+body.phone-3d-on .back-glare {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at var(--glare-x, 30%) var(--glare-y, 25%),
+      rgb(255 255 255 / 0.22),
+      transparent 70%
+    ),
+    linear-gradient(115deg, rgb(255 255 255 / 0.06), transparent 40%);
+}
+
+body.phone-3d-on .back-glare {
+  transform: translateZ(0.5px);
+  backface-visibility: hidden;
+}
+
+body.phone-3d-on .phone-ground-shadow {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(0 0 0 / 0.75),
+    rgb(0 0 0 / 0.35) 42%,
+    transparent 72%
+  );
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+body.phone-3d-mode .phone {
+  cursor: grab;
+  touch-action: none;
+}
+
+body.phone-3d-mode .phone .screen {
+  cursor: default;
+}
+
+body.phone-3d-mode .phone .app-content {
+  touch-action: pan-y;
+}
+
+.phone.is-dragging,
+.phone.is-dragging * {
+  cursor: grabbing !important;
+}
+
+html,
+body,
+.phone,
+.phone * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.phone-3d-controls {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid #38383d;
+  border-radius: 30px;
+  background: #202023e6;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px #0005;
+  color: #8f8f97;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+
+body.phone-3d-mode .phone-3d-controls {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.phone-3d-controls button {
+  padding: 7px 14px;
+  border: 1px solid #38383d;
+  border-radius: 20px;
+  background: #2b2b2f;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.phone-3d-controls button:hover {
+  border-color: #65656c;
+  background: #343438;
+}
+
+.phone-3d-controls span {
+  padding: 0 8px 0 4px;
+}
+
+.phone-3d-controls button:focus-visible,
+.phone-3d-toggle:focus-visible {
+  outline: 2px solid #d83b45;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .phone-3d-toggle {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .phone-3d-controls span {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  body:not(.phone-3d-on) .phone {
+    width: 100vw;
+    height: 100dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  body:not(.phone-3d-on) .phone .screen {
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-3d-controls,
+  .phone-3d-toggle {
+    transition: none;
+  }
+}

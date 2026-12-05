@@ -45,10 +45,10 @@ async function LoadVersion() {
   }
 
   document.querySelectorAll("[data-version]").forEach((Element) => {
-    Element.textContent = StatusOSVersion;
+    Element.textContent = Version;
   });
 
-  document.title = `StatusOS v${StatusOSVersion}`;
+  document.title = `StatusOS v${Version}`;
 
   if (CurrentApp) {
     OpenApp(CurrentApp);

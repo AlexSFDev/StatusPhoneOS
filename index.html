@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#171719" />
     <title>StatusOS</title>
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/phone3d.css" />
   </head>
   <body>
     <button class="phone-3d-toggle" id="phone3DToggle" aria-pressed="false">
@@ -14,9 +15,20 @@
     </button>
 
     <div class="phone">
+      <div class="phone-side phone-side-left"></div>
+      <div class="phone-side phone-side-right"></div>
+      <div class="phone-side phone-side-top"></div>
+      <div class="phone-side phone-side-bottom"></div>
+
       <div class="phone-back">
         <div class="phone-back-logo">
-          <span class="statusfire-mark">🔥</span>
+          <svg
+            class="statusfire-mark"
+            viewBox="0 0 64 64"
+            aria-label="StatusFire"
+          >
+            <path d="M36 4 14 34h15l-3 26 25-34H36L36 4Z" fill="currentColor" />
+          </svg>
           <span>STATUSFIRE</span>
         </div>
 
