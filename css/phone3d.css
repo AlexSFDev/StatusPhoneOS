@@ -526,7 +526,7 @@ body.phone-3d-mode .phone-3d-controls {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  transform: translateZ(5px);
+  transform: translateZ(-3px);
   transform-style: preserve-3d;
 }
 
