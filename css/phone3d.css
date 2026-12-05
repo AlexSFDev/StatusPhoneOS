@@ -426,6 +426,252 @@ body.phone-3d-mode .phone-3d-controls {
   outline-offset: 2px;
 }
 
+.phone-button {
+  position: absolute;
+  width: 13px;
+  margin-left: -6.5px;
+  border: 1px solid #111114;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    #17171a 0%,
+    #66666d 18%,
+    #a5a5ac 42%,
+    #55555c 72%,
+    #1b1b1f 100%
+  );
+  box-shadow:
+    0 0 0 1px #09090b,
+    inset 0 0 2px #ffffff20,
+    0 1px 2px #000b;
+  transform: rotateY(90deg);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.phone-button-right {
+  left: calc(50% + 171.5px);
+}
+
+.phone-button-left {
+  left: calc(50% - 171.5px);
+}
+
+.phone-button-cap {
+  position: absolute;
+  inset: 1px 2px;
+  border: 1px solid #77777e;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    #b8b8bf 0%,
+    #77777e 12%,
+    #44444a 42%,
+    #626269 76%,
+    #29292e 100%
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffff55,
+    inset 0 -2px 2px #0008,
+    0 0 0 1px #222226;
+  transform: translateZ(2px);
+}
+
+.phone-button-volume-up .phone-button-cap,
+.phone-button-volume-down .phone-button-cap {
+  background: linear-gradient(
+    180deg,
+    #b4b4bb 0%,
+    #77777e 15%,
+    #3c3c42 50%,
+    #66666d 85%,
+    #29292e 100%
+  );
+}
+
+.phone-button-power .phone-button-cap {
+  inset: 2px 2px;
+  background: linear-gradient(
+    180deg,
+    #c0c0c7 0%,
+    #85858c 12%,
+    #45454b 45%,
+    #77777e 80%,
+    #303035 100%
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffff70,
+    inset 0 -2px 3px #0009,
+    0 0 0 1px #222226,
+    0 1px 2px #0008;
+}
+
+.phone-button-volume-up,
+.phone-button-volume-down {
+  border-radius: 4px;
+}
+
+.phone-button-power {
+  border-radius: 5px;
+}
+
+/* Samsung-style individual camera rings */
+
+.phone-camera {
+  top: 28px;
+  left: 25px;
+  width: 88px;
+  height: 210px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: translateZ(5px);
+  transform-style: preserve-3d;
+}
+
+.phone-camera::before,
+.phone-camera::after {
+  display: none;
+}
+
+.camera-lens {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #b8b8bf 0%,
+    #626269 12%,
+    #29292e 32%,
+    #111114 65%,
+    #77777e 88%,
+    #29292e 100%
+  );
+  box-shadow:
+    0 0 0 1px #111114,
+    0 0 0 2px #77777e,
+    0 0 0 4px #29292e,
+    0 0 0 5px #55555c,
+    0 4px 7px #000c;
+  transform: translateZ(3px);
+  transform-style: preserve-3d;
+}
+
+.camera-lens::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #77777e,
+    #29292e 35%,
+    #111114 70%,
+    #85858c
+  );
+  box-shadow:
+    inset 0 1px 2px #ffffff50,
+    inset 0 -2px 3px #000b;
+  transform: translateZ(2px);
+}
+
+.camera-lens::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #09090b;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 25%,
+    #b8c9e8 0%,
+    #526b9b 8%,
+    #202b46 22%,
+    #090c16 48%,
+    #000 75%,
+    #182033 100%
+  );
+  box-shadow:
+    inset 0 0 5px #000,
+    inset 0 0 2px #7b91bd,
+    0 0 0 1px #1b1b20;
+  transform: translateZ(4px);
+}
+
+.camera-optic {
+  position: absolute;
+  inset: 13px;
+  z-index: 2;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 30% 24%,
+      #ffffffa0 0%,
+      #7e9bcf55 8%,
+      transparent 22%
+    ),
+    radial-gradient(circle at 55% 65%, #121b31 0%, #05070d 55%, #000 100%);
+  box-shadow:
+    inset 0 0 5px #000,
+    0 0 0 1px #050609;
+  transform: translateZ(6px);
+}
+
+.camera-lens-top {
+  top: 5px;
+  left: 4px;
+}
+
+.camera-lens-middle {
+  top: 75px;
+  left: 4px;
+}
+
+.camera-lens-bottom {
+  top: 145px;
+  left: 4px;
+}
+
+.camera-flash {
+  position: absolute;
+  top: 18px;
+  right: 3px;
+  bottom: auto;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #66666d;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fffef5 0%,
+    #e8dfc2 35%,
+    #a9a18b 72%,
+    #55545a 100%
+  );
+  box-shadow:
+    0 0 0 2px #242428,
+    inset 0 1px 2px #fff,
+    0 2px 4px #000a;
+  transform: translateZ(4px);
+}
+
+.camera-sensor {
+  position: absolute;
+  top: 48px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #55555c;
+  border-radius: 50%;
+  background: radial-gradient(circle, #26344e, #080a10 70%);
+  box-shadow:
+    0 0 0 2px #202024,
+    0 1px 3px #000;
+  transform: translateZ(3px);
+}
+
 @media (max-width: 600px) {
   .phone-3d-toggle {
     top: 12px;

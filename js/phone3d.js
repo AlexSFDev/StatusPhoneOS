@@ -41,6 +41,7 @@ export function InitPhone3D() {
     for (let I = 0; I < Config.Layers; I++) {
       const T = I / (Config.Layers - 1);
       const Layer = document.createElement("span");
+
       Layer.className = "phone-layer";
       Layer.style.setProperty(
         "--shade",
@@ -55,15 +56,23 @@ export function InitPhone3D() {
       Body.appendChild(Layer);
     }
 
-    [
-      ["left", 128, 46],
-      ["left", 186, 46],
-      ["right", 170, 78],
-    ].forEach(([Side, Top, Height]) => {
+    const Buttons = [
+      ["right", "volume-up", 145, 39],
+      ["right", "volume-down", 190, 39],
+      ["right", "power", 245, 58],
+    ];
+
+    Buttons.forEach(([Side, Name, Top, Height]) => {
       const Button = document.createElement("span");
-      Button.className = `phone-button phone-button-${Side}`;
+
+      Button.className = `phone-button phone-button-${Side} phone-button-${Name}`;
       Button.style.top = `${Top}px`;
       Button.style.height = `${Height}px`;
+
+      const Cap = document.createElement("span");
+      Cap.className = "phone-button-cap";
+
+      Button.appendChild(Cap);
       Body.appendChild(Button);
     });
 
