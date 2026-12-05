@@ -16,6 +16,8 @@ import {
 import { RenderSettings } from "./settings.js";
 
 const StorageKey = "statusos-app-data";
+let WifiEvents = null;
+let BluetoothEvents = null;
 
 function LoadData() {
   try {
@@ -611,15 +613,6 @@ function RenderFiles() {
 }
 
 function RenderWiFi() {
-  const Networks = [
-    { name: "StatusFire Wi-Fi", security: "WPA2 · 5 GHz", signal: "Strong" },
-    { name: "Home Network", security: "WPA2 · 2.4 GHz", signal: "Strong" },
-    { name: "Guest Network", security: "WPA2 · 2.4 GHz", signal: "Medium" },
-    { name: "Office Network", security: "WPA3 · 5 GHz", signal: "Medium" },
-  ];
-
-  const ConnectedNetwork = "StatusFire Wi-Fi";
-
   AppContent.innerHTML = `
     <section class="connectivity-app">
       <div class="connectivity-hero">
@@ -633,24 +626,25 @@ function RenderWiFi() {
         </div>
         <div class="connectivity-hero-info">
           <h3>Wi-Fi</h3>
-          <p id="wifiStatus">Connected to ${ConnectedNetwork}</p>
+          <p id="wifiStatus">Checking connection...</p>
         </div>
         <button
           class="connectivity-switch"
           id="wifiSwitch"
           role="switch"
           aria-label="Wi-Fi"
-          aria-checked="true"
+          aria-checked="false"
+          disabled
         ></button>
       </div>
 
       <section class="connectivity-section">
         <div class="connectivity-section-header">
-          <h3>Current connection</h3>
-          <span>5 GHz</span>
+          <h3>Network status</h3>
+          <span id="wifiConnectionType">Checking</span>
         </div>
 
-        <div class="connectivity-network connected">
+        <div class="connectivity-network" id="wifiConnectionCard">
           <div class="connectivity-item-icon">
             <svg viewBox="0 0 24 24">
               <path d="M2.5 8.8a15 15 0 0 1 19 0" />
@@ -660,10 +654,10 @@ function RenderWiFi() {
             </svg>
           </div>
           <div class="connectivity-item-info">
-            <strong>${ConnectedNetwork}</strong>
-            <small>Connected · Internet access</small>
+            <strong id="wifiConnectionName">Checking connection</strong>
+            <small id="wifiConnectionDetails">Reading browser network status</small>
           </div>
-          <div class="connectivity-item-status online">
+          <div class="connectivity-item-status" id="wifiConnectionIndicator">
             <div class="connectivity-signal">
               <span></span><span></span><span></span><span></span>
             </div>
@@ -673,126 +667,121 @@ function RenderWiFi() {
 
       <section class="connectivity-section">
         <div class="connectivity-section-header">
-          <h3>Networks</h3>
-          <span>${Networks.length} saved</span>
+          <h3>Browser network information</h3>
         </div>
-        <div id="wifiNetworkList"></div>
+
+        <div class="connectivity-network">
+          <div class="connectivity-item-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+            </svg>
+          </div>
+          <div class="connectivity-item-info">
+            <strong>Internet status</strong>
+            <small id="wifiInternetDetails">Checking...</small>
+          </div>
+        </div>
+
+        <div class="connectivity-network">
+          <div class="connectivity-item-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 19V5M8 19V9M12 19V3M16 19v-7M20 19v-4" />
+            </svg>
+          </div>
+          <div class="connectivity-item-info">
+            <strong>Connection type</strong>
+            <small id="wifiTypeDetails">Not available</small>
+          </div>
+        </div>
       </section>
 
       <div class="connectivity-footer">
-        Network names shown here are StatusOS prototype entries.
-        Actual Wi-Fi discovery and connection control require native
-        operating-system support.
+        StatusOS can detect whether this browser is online. Browsers do not
+        expose nearby Wi-Fi names, passwords, or system Wi-Fi controls.
+        Native Windows integration is required for those features.
       </div>
     </section>
   `;
 
-  const Switch = document.getElementById("wifiSwitch");
   const Status = document.getElementById("wifiStatus");
-  const List = document.getElementById("wifiNetworkList");
+  const ConnectionType = document.getElementById("wifiConnectionType");
+  const ConnectionCard = document.getElementById("wifiConnectionCard");
+  const ConnectionName = document.getElementById("wifiConnectionName");
+  const ConnectionDetails = document.getElementById("wifiConnectionDetails");
+  const ConnectionIndicator = document.getElementById(
+    "wifiConnectionIndicator",
+  );
+  const InternetDetails = document.getElementById("wifiInternetDetails");
+  const TypeDetails = document.getElementById("wifiTypeDetails");
 
-  function UpdateSwitch() {
-    const Enabled = SettingsState.wifi;
-
-    Switch.classList.toggle("active", Enabled);
-    Switch.setAttribute("aria-checked", String(Enabled));
-
-    Status.textContent = Enabled
-      ? `Connected to ${ConnectedNetwork}`
-      : "Wi-Fi is turned off";
-
-    List.style.opacity = Enabled ? "1" : "0.45";
-    List.style.pointerEvents = Enabled ? "auto" : "none";
+  if (WifiEvents) {
+    WifiEvents.abort();
   }
 
-  function RenderNetworks() {
-    List.innerHTML = Networks.map((Network) => {
-      const Connected = Network.name === ConnectedNetwork;
+  WifiEvents = new AbortController();
 
-      return `
-        <div class="connectivity-network ${Connected ? "connected" : ""}">
-          <div class="connectivity-item-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M2.5 8.8a15 15 0 0 1 19 0" />
-              <path d="M5.5 12a10 10 0 0 1 13 0" />
-              <path d="M8.8 15.3a5 5 0 0 1 6.4 0" />
-              <circle cx="12" cy="19" r="1" />
-            </svg>
-          </div>
-          <div class="connectivity-item-info">
-            <strong>${EscapeHTML(Network.name)}</strong>
-            <small>${EscapeHTML(Network.security)} · ${EscapeHTML(Network.signal)} signal</small>
-          </div>
-          <button
-            class="connectivity-action ${Connected ? "primary" : ""}"
-            data-wifi-network="${EscapeHTML(Network.name)}"
-          >
-            ${Connected ? "Connected" : "Connect"}
-          </button>
-        </div>
-      `;
-    }).join("");
+  function UpdateNetworkStatus() {
+    const Online = navigator.onLine;
+    const Connection =
+      navigator.connection ||
+      navigator.mozConnection ||
+      navigator.webkitConnection;
 
-    List.querySelectorAll("[data-wifi-network]").forEach((Button) => {
-      Button.addEventListener("click", () => {
-        const NetworkName = Button.dataset.wifiNetwork;
+    Status.textContent = Online
+      ? "Browser reports an online connection"
+      : "No connection detected";
 
-        if (NetworkName === ConnectedNetwork) return;
+    ConnectionType.textContent = Online ? "Online" : "Offline";
 
-        Status.textContent = `Connecting to ${NetworkName}...`;
+    ConnectionCard.classList.toggle("connected", Online);
 
-        List.querySelectorAll("[data-wifi-network]").forEach((Item) => {
-          Item.textContent =
-            Item.dataset.wifiNetwork === NetworkName ? "Connected" : "Connect";
+    ConnectionName.textContent = Online
+      ? "Network connection available"
+      : "Device appears offline";
 
-          Item.classList.toggle(
-            "primary",
-            Item.dataset.wifiNetwork === NetworkName,
-          );
-        });
+    ConnectionDetails.textContent = Online
+      ? "The browser can access a network"
+      : "Check your device's Wi-Fi or network settings";
 
-        Status.textContent = `Connected to ${NetworkName}`;
-      });
-    });
+    ConnectionIndicator.classList.toggle("online", Online);
+
+    InternetDetails.textContent = Online
+      ? "The browser reports that it is online"
+      : "The browser reports that it is offline";
+
+    TypeDetails.textContent = Connection
+      ? [
+          Connection.type,
+          Connection.effectiveType,
+          Connection.downlink ? `${Connection.downlink} Mbps` : null,
+        ]
+          .filter(Boolean)
+          .join(" · ") || "Connection details unavailable"
+      : "Detailed connection information is not supported by this browser";
   }
 
-  Switch.addEventListener("click", () => {
-    SetSetting("wifi", !SettingsState.wifi);
-    UpdateSwitch();
+  window.addEventListener("online", UpdateNetworkStatus, {
+    signal: WifiEvents.signal,
   });
 
-  RenderNetworks();
-  UpdateSwitch();
+  window.addEventListener("offline", UpdateNetworkStatus, {
+    signal: WifiEvents.signal,
+  });
+
+  const Connection =
+    navigator.connection ||
+    navigator.mozConnection ||
+    navigator.webkitConnection;
+
+  Connection?.addEventListener("change", UpdateNetworkStatus, {
+    signal: WifiEvents.signal,
+  });
+
+  UpdateNetworkStatus();
 }
 
 function RenderBluetooth() {
-  const Devices = [
-    {
-      name: "StatusOS Buds",
-      type: "Wireless headphones",
-      icon: "headphones",
-      connected: true,
-    },
-    {
-      name: "StatusOS Watch",
-      type: "Smart watch",
-      icon: "watch",
-      connected: false,
-    },
-    {
-      name: "Wireless Controller",
-      type: "Game controller",
-      icon: "controller",
-      connected: false,
-    },
-    {
-      name: "Portable Speaker",
-      type: "Audio device",
-      icon: "speaker",
-      connected: false,
-    },
-  ];
-
   AppContent.innerHTML = `
     <section class="connectivity-app">
       <div class="connectivity-hero">
@@ -803,29 +792,33 @@ function RenderBluetooth() {
         </div>
         <div class="connectivity-hero-info">
           <h3>Bluetooth</h3>
-          <p id="bluetoothStatus">Connected to StatusOS Buds</p>
+          <p id="bluetoothStatus">Checking Bluetooth support...</p>
         </div>
         <button
-          class="connectivity-switch active"
+          class="connectivity-switch"
           id="bluetoothSwitch"
           role="switch"
           aria-label="Bluetooth"
-          aria-checked="true"
+          aria-checked="false"
         ></button>
       </div>
 
       <section class="connectivity-section">
         <div class="connectivity-section-header">
-          <h3>My devices</h3>
-          <span id="bluetoothDeviceCount">1 connected</span>
+          <h3>Bluetooth devices</h3>
+          <span id="bluetoothDeviceCount">0 connected</span>
         </div>
+
+        <button class="connectivity-action primary" id="bluetoothAddDevice">
+          Connect device
+        </button>
+
         <div id="bluetoothDeviceList"></div>
       </section>
 
-      <div class="connectivity-footer">
-        Devices shown here are StatusOS prototype entries. Native
-        Bluetooth pairing and system-wide device management will be
-        handled by the real StatusOS device.
+      <div class="connectivity-footer" id="bluetoothInfo">
+        Connect to compatible Bluetooth Low Energy devices using your
+        browser's Bluetooth permission system.
       </div>
     </section>
   `;
@@ -834,6 +827,17 @@ function RenderBluetooth() {
   const Status = document.getElementById("bluetoothStatus");
   const List = document.getElementById("bluetoothDeviceList");
   const Count = document.getElementById("bluetoothDeviceCount");
+  const AddButton = document.getElementById("bluetoothAddDevice");
+  const Info = document.getElementById("bluetoothInfo");
+
+  if (BluetoothEvents) {
+    BluetoothEvents.abort();
+  }
+
+  BluetoothEvents = new AbortController();
+
+  const Devices = new Map();
+  const DeviceListeners = new Set();
 
   function UpdateSwitch() {
     const Enabled = SettingsState.bluetooth;
@@ -841,78 +845,185 @@ function RenderBluetooth() {
     Switch.classList.toggle("active", Enabled);
     Switch.setAttribute("aria-checked", String(Enabled));
 
-    Status.textContent = Enabled
-      ? "Bluetooth is on"
-      : "Bluetooth is turned off";
-
     List.style.opacity = Enabled ? "1" : "0.45";
     List.style.pointerEvents = Enabled ? "auto" : "none";
+
+    AddButton.disabled = !Enabled || !navigator.bluetooth;
+
+    if (!Enabled) {
+      Status.textContent = "Bluetooth is disabled in StatusOS";
+    } else if (!navigator.bluetooth) {
+      Status.textContent = "Web Bluetooth is unavailable";
+    } else {
+      Status.textContent = "Bluetooth is enabled";
+    }
+  }
+
+  function GetDeviceStatus(Device) {
+    return Device.gatt?.connected ? "Connected" : "Paired in browser";
   }
 
   function RenderDevices() {
-    const ConnectedCount = Devices.filter((Device) => Device.connected).length;
+    const DeviceArray = Array.from(Devices.values());
+    const ConnectedCount = DeviceArray.filter(
+      (Device) => Device.gatt?.connected,
+    ).length;
 
     Count.textContent = `${ConnectedCount} connected`;
 
-    List.innerHTML = Devices.map(
-      (Device, Index) => `
-      <div class="connectivity-device-row">
-        <div class="connectivity-item-icon">
-          <svg viewBox="0 0 24 24">
-            ${
-              Device.icon === "headphones"
-                ? '<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/>'
-                : Device.icon === "watch"
-                  ? '<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 2h6v4H9zM9 18h6v4H9z"/>'
-                  : Device.icon === "controller"
-                    ? '<path d="M6 9h12a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L15 16H9l-2.5 1.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 6 9Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/>'
-                    : '<path d="M4 9h16v11H4zM7 9V5h10v4M9 20v2M15 20v2"/>'
-            }
-          </svg>
+    if (!DeviceArray.length) {
+      List.innerHTML = `
+        <div class="connectivity-empty">
+          No browser-authorized Bluetooth devices yet.
+          Select Connect device to choose a compatible device.
         </div>
-        <div class="connectivity-item-info">
-          <strong>${EscapeHTML(Device.name)}</strong>
-          <small>${EscapeHTML(Device.type)} · ${Device.connected ? "Connected" : "Saved device"}</small>
+      `;
+      return;
+    }
+
+    List.innerHTML = DeviceArray.map((Device) => {
+      const Connected = Boolean(Device.gatt?.connected);
+
+      return `
+        <div class="connectivity-device-row">
+          <div class="connectivity-item-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="m7 7 10 10-5 4V3l5 4L7 17" />
+            </svg>
+          </div>
+          <div class="connectivity-item-info">
+            <strong>${EscapeHTML(Device.name || "Bluetooth device")}</strong>
+            <small>${Connected ? "Connected through GATT" : "Browser-authorized device"}</small>
+          </div>
+          <button
+            class="connectivity-action ${Connected ? "primary" : ""}"
+            data-bluetooth-device="${EscapeHTML(Device.id)}"
+          >
+            ${Connected ? "Disconnect" : "Connect"}
+          </button>
         </div>
-        <button
-          class="connectivity-action ${Device.connected ? "primary" : ""}"
-          data-bluetooth-device="${Index}"
-        >
-          ${Device.connected ? "Connected" : "Connect"}
-        </button>
-      </div>
-    `,
-    ).join("");
+      `;
+    }).join("");
 
     List.querySelectorAll("[data-bluetooth-device]").forEach((Button) => {
-      Button.addEventListener("click", () => {
-        const SelectedDevice = Devices[Number(Button.dataset.bluetoothDevice)];
+      Button.addEventListener("click", async () => {
+        const Device = Devices.get(Button.dataset.bluetoothDevice);
 
-        if (SelectedDevice.connected) {
-          SelectedDevice.connected = false;
-        } else {
-          Devices.forEach((Device) => {
-            Device.connected = false;
-          });
+        if (!Device || !SettingsState.bluetooth) return;
 
-          SelectedDevice.connected = true;
+        Button.disabled = true;
+
+        try {
+          if (Device.gatt?.connected) {
+            Device.gatt.disconnect();
+            Status.textContent = `Disconnected from ${Device.name || "device"}`;
+          } else {
+            if (!Device.gatt) {
+              Status.textContent =
+                "This device does not expose a Web Bluetooth GATT connection.";
+              return;
+            }
+
+            await Device.gatt.connect();
+
+            Status.textContent = `Connected to ${Device.name || "device"}`;
+          }
+        } catch (Error) {
+          Status.textContent =
+            Error.name === "NotFoundError"
+              ? "Bluetooth device was not found"
+              : Error.name === "NotSupportedError"
+                ? "This device is not supported by Web Bluetooth"
+                : "Bluetooth connection failed";
+        } finally {
+          RenderDevices();
         }
-
-        RenderDevices();
-
-        Status.textContent = SelectedDevice.connected
-          ? `Connected to ${SelectedDevice.name}`
-          : "Device disconnected";
       });
     });
   }
 
-  Switch.addEventListener("click", () => {
-    SetSetting("bluetooth", !SettingsState.bluetooth);
+  function AddDevice(Device) {
+    if (!Device || Devices.has(Device.id)) return;
 
-    if (!SettingsState.bluetooth) {
+    Devices.set(Device.id, Device);
+
+    if (!DeviceListeners.has(Device.id)) {
+      Device.addEventListener("gattserverdisconnected", RenderDevices, {
+        signal: BluetoothEvents.signal,
+      });
+
+      DeviceListeners.add(Device.id);
+    }
+  }
+
+  async function LoadAuthorizedDevices() {
+    if (!navigator.bluetooth?.getDevices) {
+      Info.textContent =
+        "This browser does not support loading previously authorized Bluetooth devices. Use Connect device to choose one.";
+      return;
+    }
+
+    try {
+      const AuthorizedDevices = await navigator.bluetooth.getDevices();
+
+      AuthorizedDevices.forEach(AddDevice);
+      RenderDevices();
+    } catch {
+      Info.textContent =
+        "Previously authorized devices could not be loaded. You can still use Connect device.";
+    }
+  }
+
+  AddButton.addEventListener("click", async () => {
+    if (!SettingsState.bluetooth || !navigator.bluetooth) return;
+
+    try {
+      Status.textContent = "Choose a Bluetooth device...";
+
+      const Device = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true,
+        optionalServices: ["battery_service", "device_information"],
+      });
+
+      AddDevice(Device);
+      RenderDevices();
+
+      Status.textContent = `Added ${Device.name || "Bluetooth device"}`;
+
+      if (Device.gatt) {
+        try {
+          await Device.gatt.connect();
+          Status.textContent = `Connected to ${Device.name || "device"}`;
+        } catch {
+          Status.textContent =
+            "Device was selected, but its GATT connection could not be established.";
+        }
+      } else {
+        Status.textContent =
+          "Device was selected. This device does not expose a Web Bluetooth GATT connection.";
+      }
+
+      RenderDevices();
+    } catch (Error) {
+      Status.textContent =
+        Error.name === "NotFoundError"
+          ? "No device selected"
+          : Error.name === "SecurityError"
+            ? "Bluetooth requires HTTPS or localhost"
+            : "Bluetooth device request failed";
+    }
+  });
+
+  Switch.addEventListener("click", () => {
+    const Enabled = !SettingsState.bluetooth;
+
+    SetSetting("bluetooth", Enabled);
+
+    if (!Enabled) {
       Devices.forEach((Device) => {
-        Device.connected = false;
+        if (Device.gatt?.connected) {
+          Device.gatt.disconnect();
+        }
       });
     }
 
@@ -920,8 +1031,16 @@ function RenderBluetooth() {
     RenderDevices();
   });
 
-  RenderDevices();
+  if (!navigator.bluetooth) {
+    AddButton.disabled = true;
+    Info.textContent =
+      "Web Bluetooth is not available here. Use a supported Chromium browser over HTTPS or localhost.";
+  } else {
+    LoadAuthorizedDevices();
+  }
+
   UpdateSwitch();
+  RenderDevices();
 }
 
 export function OpenApp(AppName) {
