@@ -716,3 +716,17 @@ button {
 .phone-3d-toggle.active .toggle-dot {
   background: white;
 }
+
+body:not(.phone-3d-on) .phone {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+body:not(.phone-3d-on) .phone::before,
+body:not(.phone-3d-on) .phone::after,
+body:not(.phone-3d-on) .phone .phone-body,
+body:not(.phone-3d-on) .phone .phone-layer {
+  display: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
