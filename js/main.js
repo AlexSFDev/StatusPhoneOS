@@ -107,7 +107,16 @@ document
 
 document.querySelectorAll("[data-toggle]").forEach((Button) => {
   Button.addEventListener("click", () => {
-    SetSetting(Button.dataset.toggle, !SettingsState[Button.dataset.toggle]);
+    const Setting = Button.dataset.toggle;
+
+    CloseQuickSettings();
+
+    if (Setting === "wifi" || Setting === "bluetooth") {
+      OpenApp(Setting);
+      return;
+    }
+
+    SetSetting(Setting, !SettingsState[Setting]);
   });
 });
 
