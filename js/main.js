@@ -24,6 +24,8 @@ import {
 } from "./navigation.js";
 
 async function LoadVersion() {
+  let Version = "Unavailable";
+
   try {
     const Response = await fetch("./version.txt", {
       cache: "no-store",
@@ -33,16 +35,16 @@ async function LoadVersion() {
       throw new Error("Could not load version.txt");
     }
 
-    const Version = (await Response.text()).trim();
+    Version = (await Response.text()).trim();
 
     if (!Version) {
       throw new Error("Version file is empty");
     }
-
-    SetStatusOSVersion(Version);
   } catch {
-    SetStatusOSVersion("Unavailable");
+    Version = "Unavailable";
   }
+
+  SetStatusOSVersion(Version);
 
   document.querySelectorAll("[data-version]").forEach((Element) => {
     Element.textContent = Version;
@@ -59,7 +61,7 @@ document.getElementById("unlockButton")?.addEventListener("click", UnlockPhone);
 
 document
   .getElementById("fingerprintButton")
-  .addEventListener("click", (Event) => {
+  ?.addEventListener("click", (Event) => {
     Event.currentTarget.classList.remove("unlocking");
     void Event.currentTarget.offsetWidth;
     Event.currentTarget.classList.add("unlocking");
@@ -67,15 +69,17 @@ document
     UnlockPhone();
   });
 
-document.getElementById("phoneShortcut").addEventListener("click", () => {
+document.getElementById("phoneShortcut")?.addEventListener("click", () => {
   OpenApp("phone");
 });
 
-document.getElementById("cameraShortcut").addEventListener("click", () => {
+document.getElementById("cameraShortcut")?.addEventListener("click", () => {
   OpenApp("camera");
 });
 
-document.getElementById("weatherButton").addEventListener("click", LoadWeather);
+document
+  .getElementById("weatherButton")
+  ?.addEventListener("click", LoadWeather);
 
 document.querySelectorAll("[data-app]").forEach((Button) => {
   Button.addEventListener("click", () => {
@@ -83,21 +87,23 @@ document.querySelectorAll("[data-app]").forEach((Button) => {
   });
 });
 
-document.getElementById("backButton").addEventListener("click", GoBack);
-document.getElementById("homeButton").addEventListener("click", GoHome);
+document.getElementById("backButton")?.addEventListener("click", GoBack);
+document.getElementById("homeButton")?.addEventListener("click", GoHome);
 
 document
   .getElementById("statusBar")
-  .addEventListener("click", OpenQuickSettings);
+  ?.addEventListener("click", OpenQuickSettings);
 
 document
   .getElementById("closeQuickSettings")
-  .addEventListener("click", CloseQuickSettings);
+  ?.addEventListener("click", CloseQuickSettings);
 
-document.getElementById("quickSettingsButton").addEventListener("click", () => {
-  CloseQuickSettings();
-  OpenApp("settings");
-});
+document
+  .getElementById("quickSettingsButton")
+  ?.addEventListener("click", () => {
+    CloseQuickSettings();
+    OpenApp("settings");
+  });
 
 document.querySelectorAll("[data-toggle]").forEach((Button) => {
   Button.addEventListener("click", () => {
@@ -107,14 +113,14 @@ document.querySelectorAll("[data-toggle]").forEach((Button) => {
 
 document
   .getElementById("brightnessSlider")
-  .addEventListener("input", (Event) => {
+  ?.addEventListener("input", (Event) => {
     SetBrightness(Event.target.value);
   });
 
 const PhoneScreen = document.getElementById("phoneScreen");
 
-PhoneScreen.addEventListener("touchstart", HandleTouchStart);
-PhoneScreen.addEventListener("touchend", HandleTouchEnd);
+PhoneScreen?.addEventListener("touchstart", HandleTouchStart);
+PhoneScreen?.addEventListener("touchend", HandleTouchEnd);
 
 LoadVersion();
 LoadWallpaper();
