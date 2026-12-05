@@ -10,6 +10,7 @@ import {
 import { UpdateClock } from "./clock.js";
 import { LoadWeather, StartWeatherAutoRefresh } from "./weather.js";
 import { OpenApp } from "./apps.js";
+import { InitPhone3D } from "./phone3d.js";
 
 import {
   OpenQuickSettings,
@@ -119,6 +120,7 @@ LoadVersion();
 LoadWallpaper();
 SyncToggles();
 UpdateClock();
+InitPhone3D();
 
 setInterval(UpdateClock, 1000);
 
