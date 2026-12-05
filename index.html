@@ -3,104 +3,179 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StatusOS Phone</title>
+    <title>StatusOS</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="phone">
-      <div class="screen">
-        <div class="status-bar">
+    <div class="phone">
+      <div class="screen" id="phoneScreen">
+        <div class="status-bar" id="statusBar">
           <span id="clock">12:00</span>
 
-          <div class="status-icons">
+          <span id="statusIcons">
             <svg viewBox="0 0 24 24" aria-label="Wi-Fi">
-              <path d="M5 12.55a11 11 0 0 1 14 0" />
-              <path d="M8.5 16.05a5.5 5.5 0 0 1 7 0" />
-              <path d="M12 20h.01" />
+              <path d="M2.5 8.8a15 15 0 0 1 19 0" />
+              <path d="M5.5 12a10 10 0 0 1 13 0" />
+              <path d="M8.8 15.3a5 5 0 0 1 6.4 0" />
+              <circle cx="12" cy="19" r="1" />
             </svg>
 
             <svg viewBox="0 0 24 24" aria-label="Mobile signal">
-              <path d="M3 20h3v-4H3z" />
-              <path d="M8 20h3v-8H8z" />
-              <path d="M13 20h3V8h-3z" />
-              <path d="M18 20h3V4h-3z" />
+              <path d="M4 20v-4" />
+              <path d="M9 20v-7" />
+              <path d="M14 20V9" />
+              <path d="M19 20V4" />
             </svg>
 
             <svg viewBox="0 0 24 24" aria-label="Battery">
               <rect x="3" y="7" width="17" height="10" rx="2" />
               <path d="M23 10v4" />
-              <path d="M6 10h10v4H6z" class="battery-fill" />
+              <rect
+                class="battery-level"
+                x="5.5"
+                y="9.5"
+                width="12"
+                height="5"
+                rx="1"
+              />
             </svg>
+          </span>
+        </div>
+
+        <div class="quick-settings" id="quickSettings">
+          <div class="quick-header">
+            <span>Quick Settings</span>
+            <button id="closeQuickSettings" aria-label="Close Quick Settings">
+              <svg viewBox="0 0 24 24">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-tile active" data-toggle="wifi">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 8.8a15 15 0 0 1 19 0" />
+                <path d="M5.5 12a10 10 0 0 1 13 0" />
+                <path d="M8.8 15.3a5 5 0 0 1 6.4 0" />
+                <circle cx="12" cy="19" r="1" />
+              </svg>
+              Wi-Fi
+            </button>
+
+            <button class="quick-tile active" data-toggle="bluetooth">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 7 10 10-5 4V3l5 4L7 17" />
+              </svg>
+              Bluetooth
+            </button>
+
+            <button class="quick-tile" data-toggle="airplane">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-7 5v2l7-2v4l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-4z"
+                />
+              </svg>
+              Airplane
+            </button>
+
+            <button class="quick-tile" id="quickSettingsButton">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"
+                />
+              </svg>
+              Settings
+            </button>
+          </div>
+
+          <div class="brightness-control">
+            <label for="brightnessSlider">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+                />
+              </svg>
+              Brightness
+            </label>
+            <input
+              type="range"
+              id="brightnessSlider"
+              min="30"
+              max="100"
+              value="100"
+            />
+          </div>
+
+          <div class="quick-footer">StatusOS · v0.3</div>
+        </div>
+
+        <div class="lock-screen" id="lockScreen">
+          <div class="lock-content">
+            <div class="lock-time" id="lockClock">12:00</div>
+            <div class="lock-date" id="lockDate">Saturday, December 5</div>
+            <button id="unlockButton">
+              Unlock
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <section id="lockScreen" class="lock-screen">
-          <div class="lock-content">
-            <p id="date">Friday, December 5</p>
-            <h1 id="lockClock">12:00</h1>
-            <p class="lock-subtitle">Welcome back</p>
-          </div>
-
-          <button id="unlockButton" class="unlock-button">
-            <span>Unlock</span>
-            <svg viewBox="0 0 24 24">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-        </section>
-
-        <section id="homeScreen" class="home-screen hidden">
+        <div class="home-screen hidden" id="homeScreen">
           <div class="home-header">
-            <p>Good day</p>
+            <h1>StatusOS</h1>
+            <p>v0.3</p>
           </div>
 
           <div class="app-grid">
-            <button class="app-button" data-app="settings">
-              <span class="app-icon settings-icon">
-                <svg viewBox="0 0 24 24">
+            <button class="app-icon" data-app="settings">
+              <span class="app-symbol settings-symbol">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="3" />
                   <path
                     d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"
                   />
                 </svg>
               </span>
-              <span class="app-label">Settings</span>
+              <span>Settings</span>
             </button>
 
-            <button class="app-button" data-app="about">
-              <span class="app-icon about-icon">
-                <svg viewBox="0 0 24 24">
+            <button class="app-icon" data-app="about">
+              <span class="app-symbol about-symbol">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 11v5" />
-                  <path d="M12 8h.01" />
+                  <circle cx="12" cy="8" r="1" class="icon-fill" />
                 </svg>
               </span>
-              <span class="app-label">About</span>
+              <span>About</span>
             </button>
           </div>
-        </section>
+        </div>
 
-        <section id="appScreen" class="app-screen hidden">
-          <header class="app-header">
-            <button id="backButton" aria-label="Go back">
-              <svg viewBox="0 0 24 24">
+        <div class="app-screen hidden" id="appScreen">
+          <div class="app-header">
+            <button id="backButton" aria-label="Back">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </button>
-
             <h2 id="appTitle">Settings</h2>
-          </header>
-
-          <div id="appContent" class="app-content"></div>
-        </section>
+          </div>
+          <div class="app-content" id="appContent"></div>
+        </div>
 
         <button
-          id="homeButton"
           class="home-indicator"
+          id="homeButton"
           aria-label="Home"
         ></button>
       </div>
-    </main>
+    </div>
 
     <script src="app.js"></script>
   </body>

@@ -6,26 +6,26 @@ body {
   margin: 0;
   min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: #101010;
-  color: #f5f5f5;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  align-items: center;
+  background: #111113;
+  color: #f5f5f7;
+  font-family: Arial, sans-serif;
 }
 
 button {
   font: inherit;
   color: inherit;
-  border: none;
   cursor: pointer;
 }
 
 .phone {
-  width: 360px;
-  height: 740px;
+  width: 340px;
+  height: 690px;
   padding: 10px;
   border-radius: 42px;
-  background: #242424;
+  background: #242426;
+  border: 1px solid #454548;
   box-shadow: 0 25px 80px #0008;
 }
 
@@ -35,32 +35,34 @@ button {
   height: 100%;
   overflow: hidden;
   border-radius: 33px;
-  background: #151515;
+  background: #171719;
 }
 
 .status-bar {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  height: 42px;
-  padding: 0 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
   z-index: 5;
+  width: 100%;
+  height: 38px;
+  padding: 12px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.status-icons {
+#statusIcons {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 
-.status-icons svg {
-  width: 16px;
-  height: 16px;
+#statusIcons svg {
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -68,13 +70,9 @@ button {
   stroke-linejoin: round;
 }
 
-.status-icons .battery-fill {
+#statusIcons .battery-level {
   fill: currentColor;
   stroke: none;
-}
-
-.hidden {
-  display: none !important;
 }
 
 .lock-screen,
@@ -82,58 +80,56 @@ button {
 .app-screen {
   position: absolute;
   inset: 0;
-  padding: 60px 24px 35px;
+  padding: 55px 22px 35px;
 }
 
 .lock-screen {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  background:
-    radial-gradient(circle at 50% 35%, #292929 0%, transparent 55%), #151515;
+  justify-content: center;
+  background: linear-gradient(160deg, #252527, #111113 70%);
 }
 
 .lock-content {
-  margin-top: 105px;
   text-align: center;
 }
 
-.lock-content p {
-  color: #999;
+.lock-time {
+  font-size: 62px;
+  font-weight: 300;
+  letter-spacing: -3px;
+}
+
+.lock-date {
+  margin-top: 8px;
+  color: #a5a5aa;
   font-size: 14px;
 }
 
-.lock-content h1 {
-  margin: 12px 0;
-  font-size: 76px;
-  font-weight: 300;
-  letter-spacing: -4px;
-}
-
-.lock-subtitle {
-  margin-top: 18px;
-}
-
-.unlock-button {
-  display: flex;
+#unlockButton {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 22px;
-  margin-bottom: 45px;
-  border-radius: 30px;
-  background: #292929;
-  color: #eee;
-  transition: background 0.2s;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 70px;
+  padding: 13px 30px 13px 36px;
+  border: 0;
+  border-radius: 25px;
+  background: #d83b45;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
-.unlock-button:hover {
-  background: #383838;
+#unlockButton:hover {
+  background: #e44953;
+  transform: translateY(-1px);
 }
 
-.unlock-button svg {
-  width: 18px;
-  height: 18px;
+#unlockButton svg {
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -142,82 +138,94 @@ button {
 }
 
 .home-screen {
-  background:
-    radial-gradient(circle at 50% 20%, #242424 0%, transparent 50%), #151515;
+  background: #171719;
+}
+
+.home-header h1 {
+  margin: 15px 0 5px;
+  font-size: 27px;
+  letter-spacing: -1px;
 }
 
 .home-header p {
-  color: #888;
-  font-size: 14px;
+  margin: 0;
+  color: #77777e;
+  font-size: 12px;
 }
 
 .app-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px 12px;
-  margin-top: 55px;
-}
-
-.app-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  background: transparent;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 15px;
+  margin-top: 45px;
 }
 
 .app-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+}
+
+.app-symbol {
   width: 58px;
   height: 58px;
   display: grid;
   place-items: center;
-  border-radius: 17px;
-  background: #292929;
-  transition: transform 0.2s;
+  border-radius: 18px;
+  background: #29292d;
+  border: 1px solid #38383d;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
 }
 
-.app-button:hover .app-icon {
-  transform: scale(1.06);
+.app-icon:hover .app-symbol {
+  transform: translateY(-2px);
+  border-color: #55555d;
 }
 
-.app-icon svg {
+.app-symbol svg {
   width: 27px;
   height: 27px;
   fill: none;
-  stroke: #f2f2f2;
+  stroke: #f5f5f7;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.settings-icon {
-  background: #343434;
+.app-symbol .icon-fill {
+  fill: currentColor;
+  stroke: none;
 }
 
-.about-icon {
-  background: #7d252b;
+.settings-symbol {
+  background: linear-gradient(145deg, #34343a, #252529);
 }
 
-.app-label {
-  font-size: 11px;
-  color: #ccc;
+.about-symbol {
+  background: linear-gradient(145deg, #8e3039, #5e2028);
 }
 
 .app-screen {
-  background: #151515;
+  background: #171719;
 }
 
 .app-header {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
+  gap: 12px;
+  margin-bottom: 25px;
 }
 
 .app-header h2 {
   margin: 0;
-  font-size: 23px;
-  font-weight: 500;
+  font-size: 22px;
 }
 
 #backButton {
@@ -225,23 +233,24 @@ button {
   height: 35px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: #292929;
+  border: 0;
+  border-radius: 12px;
+  background: #29292d;
+  transition: background 0.2s;
+}
+
+#backButton:hover {
+  background: #38383e;
 }
 
 #backButton svg {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.app-content {
-  overflow-y: auto;
-  max-height: 510px;
 }
 
 .settings-section {
@@ -250,18 +259,18 @@ button {
 
 .settings-section h3 {
   margin: 0 0 12px;
-  color: #999;
+  color: #d83b45;
   font-size: 12px;
-  font-weight: 500;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .settings-row {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   padding: 15px 0;
-  border-bottom: 1px solid #292929;
+  border-bottom: 1px solid #303034;
 }
 
 .settings-label {
@@ -270,17 +279,17 @@ button {
 
 .settings-description {
   margin-top: 5px;
-  color: #777;
+  color: #85858c;
   font-size: 11px;
 }
 
 .toggle {
   width: 42px;
   height: 24px;
-  padding: 3px;
+  border: 0;
   border-radius: 20px;
-  background: #444;
-  transition: background 0.2s;
+  background: #44444a;
+  padding: 3px;
 }
 
 .toggle::after {
@@ -289,54 +298,33 @@ button {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #ddd;
+  background: white;
   transition: transform 0.2s;
 }
 
 .toggle.active {
-  background: #9b3038;
+  background: #d83b45;
 }
 
 .toggle.active::after {
   transform: translateX(18px);
-  background: white;
 }
 
 .about-card {
-  padding: 25px;
-  text-align: center;
+  padding: 20px;
   border-radius: 20px;
-  background: #202020;
-}
-
-.about-logo {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 15px;
-  display: grid;
-  place-items: center;
-  border-radius: 20px;
-  background: #7d252b;
-}
-
-.about-logo svg {
-  width: 32px;
-  height: 32px;
-  fill: none;
-  stroke: white;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  background: #242427;
+  border: 1px solid #343438;
 }
 
 .about-card h3 {
-  margin: 0;
-  font-size: 20px;
+  margin-top: 0;
 }
 
 .about-card p {
-  color: #888;
+  color: #a5a5aa;
   font-size: 13px;
+  line-height: 1.6;
 }
 
 .home-indicator {
@@ -345,18 +333,147 @@ button {
   left: 50%;
   width: 105px;
   height: 4px;
-  padding: 0;
-  border-radius: 5px;
-  background: #eee;
   transform: translateX(-50%);
+  border: 0;
+  border-radius: 10px;
+  background: #eeeeef;
   z-index: 10;
 }
 
-@media (max-width: 400px) {
+.hidden {
+  display: none !important;
+}
+
+.quick-settings {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  padding: 45px 20px 25px;
+  border-radius: 0 0 28px 28px;
+  background: #252528;
+  border-bottom: 1px solid #424247;
+  transform: translateY(-110%);
+  transition: transform 0.25s ease;
+}
+
+.quick-settings.open {
+  transform: translateY(0);
+}
+
+.quick-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#closeQuickSettings {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: #38383d;
+  transition: background 0.2s;
+}
+
+#closeQuickSettings:hover {
+  background: #49494f;
+}
+
+#closeQuickSettings svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quick-tile {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #414146;
+  border-radius: 17px;
+  background: #343438;
+  font-size: 12px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.quick-tile svg {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quick-tile.active {
+  background: #d83b45;
+  border-color: #d83b45;
+}
+
+.brightness-control {
+  margin-top: 25px;
+}
+
+.brightness-control label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #b9b9bf;
+  font-size: 12px;
+}
+
+.brightness-control label svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#brightnessSlider {
+  width: 100%;
+  accent-color: #d83b45;
+}
+
+.quick-footer {
+  margin-top: 20px;
+  color: #77777e;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 360px) {
   .phone {
     width: 100vw;
     height: 100dvh;
     padding: 0;
+    border: 0;
     border-radius: 0;
   }
 
