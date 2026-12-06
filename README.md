@@ -20,25 +20,8 @@ of a custom phone operating system interface.
 StatusOS/
 ├── css/
 ├──── apps/
-├────── calculator.css
-├────── calendar.css
-├────── camera.css
-├────── connectivity.css
-├────── files.css
-├────── gallery.css
-├────── music.css
-├────── notes.css
-├──── phone3d.css
-├──── style.css
 ├── js/
-├──── apps.js
-├──── clock.js
-├──── main.js
-├──── navigation.js
-├──── phone3d.js
-├──── settings.js
-├──── state.js
-├──── weather.js
+├── StatusOS/
 ├── .gitignore
 ├── index.html
 ├── LICENSE
